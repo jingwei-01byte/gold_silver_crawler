@@ -1,0 +1,23 @@
+[Unit]
+Description=Gold Silver Price Crawler
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gold_silver_crawler
+Environment=PYTHONUNBUFFERED=1
+
+# 启动命令
+ExecStart=/home/ubuntu/gold_silver_crawler/venv/bin/python /home/ubuntu/gold_silver_crawler/crawler.py
+
+# 重启策略
+Restart=always
+RestartSec=10
+
+# 标准输出和错误日志
+StandardOutput=append:/home/ubuntu/gold_silver_crawler/logs/crawler.log
+StandardError=append:/home/ubuntu/gold_silver_crawler/logs/crawler_error.log
+
+[Install]
+WantedBy=multi-user.target
